@@ -1,5 +1,5 @@
 # Spec History - Changes Since Proposal
-
+Author: ________
 ## Original Proposal (November 2024)
 
 **Goal:** Automated PID tuning tool for FPV drones
