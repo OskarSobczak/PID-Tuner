@@ -10,7 +10,12 @@ Features:
 - Master multiplier suggestions when appropriate
 - High-DPI display support
 
-Author: Class Project - Automated PID Tuning
+Course: MCEN 1030
+Date: November 23, 2026
+Authors:
+  - Oskar Sobczak (GUI & Recommendations)
+  - Brody Kruger (CSV Parser & Data Extraction)
+  - Eli Levin (Oscillation Detection & FFT Analysis)
 """
 
 import sys

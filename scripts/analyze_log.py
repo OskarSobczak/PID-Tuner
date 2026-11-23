@@ -2,6 +2,13 @@
 Blackbox Log Analyzer - Command Line Tool
 
 Usage: python analyze_log.py <path_to_blackbox.csv>
+
+Course: MCEN 1030
+Date: November 23, 2026
+Authors:
+  - Oskar Sobczak (GUI & Recommendations)
+  - Brody Kruger (CSV Parser & Data Extraction)
+  - Eli Levin (Oscillation Detection & FFT Analysis)
 """
 
 import sys

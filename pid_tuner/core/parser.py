@@ -4,6 +4,10 @@ Betaflight Blackbox CSV Parser
 Reads Betaflight Blackbox CSV files and extracts:
 - Flight controller configuration (PIDs, filters, rates)
 - Telemetry data (gyro, setpoints, motors, etc.)
+
+Course: MCEN 1030
+Date: November 23, 2026
+Author: Brody Kruger (CSV Parser & Data Extraction)
 """
 
 from dataclasses import dataclass

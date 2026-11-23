@@ -1,6 +1,15 @@
 # Spec History - Changes Since Proposal
 
-## Original Proposal (November 2024)
+**Course:** MCEN 1030  
+**Date:** November 23, 2026  
+**Team:**
+- Oskar Sobczak (GUI & Recommendations)
+- Brody Kruger (CSV Parser & Data Extraction)
+- Eli Levin (Oscillation Detection & FFT Analysis)
+
+---
+
+## Original Proposal (November 2026)
 
 **Goal:** Automated PID tuning tool for FPV drones
 
@@ -20,7 +29,7 @@
 
 ## Changes Made
 
-### Addition 1: GUI Interface (November 2024)
+### Addition 1: GUI Interface (November 2026)
 **Reason:** User feedback - "what is the possibility of making this a tool/program where a window will open?"
 
 **Impact:** 
@@ -32,7 +41,7 @@
 
 ---
 
-### Addition 2: Exact PID Values (November 2024)
+### Addition 2: Exact PID Values (November 2026)
 **Reason:** User request - "rather than increase by 15 percent, is there a chance to tell it exactly what to do, like the exact value?"
 
 **Impact:**
@@ -44,7 +53,7 @@
 
 ---
 
-### Addition 3: Master Multiplier Detection (November 2024)
+### Addition 3: Master Multiplier Detection (November 2026)
 **Reason:** User question - "does the program ever take into account of lowering the master multiplier?"
 
 **Impact:**
@@ -56,7 +65,7 @@
 
 ---
 
-### Bug Fix 1: DataFrame Ambiguity Error (December 2024)
+### Bug Fix 1: DataFrame Ambiguity Error (December 2026)
 **Reason:** GUI crashed with "truth value of DataFrame is ambiguous" error
 
 **Root cause:** Using `not self.data` tries to evaluate DataFrame as boolean
@@ -74,7 +83,7 @@ if self.data is None:
 
 ---
 
-### Bug Fix 2: High-DPI Display Scaling (November 2024)
+### Bug Fix 2: High-DPI Display Scaling (November 2026)
 **Reason:** User report - "everything on this looks fuzzy"
 
 **Solution:** Added Windows DPI awareness before tkinter import
@@ -87,7 +96,7 @@ windll.shcore.SetProcessDpiAwareness(c_int(2))
 
 ---
 
-### Organizational Changes (December 2024)
+### Organizational Changes (December 2026)
 **Reason:** Preparation for GitHub upload and class submission
 
 **Changes:**
@@ -133,13 +142,13 @@ windll.shcore.SetProcessDpiAwareness(c_int(2))
 
 ## Timeline
 
-**November 2024:**
+**November 2026:**
 - Initial implementation (parser, analysis algorithms)
 - Added GUI based on user feedback
 - Added exact values and master multiplier
 - Fixed high-DPI scaling issue
 
-**December 2024:**
+**December 2026:**
 - Fixed critical DataFrame ambiguity bug
 - Cleaned up project structure
 - Prepared for GitHub upload

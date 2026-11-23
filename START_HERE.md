@@ -4,6 +4,13 @@
 
 **FPV PID Tuner** - Automated analysis tool for Betaflight drone flight logs
 
+**Course:** MCEN 1030  
+**Date:** November 23, 2026  
+**Team:**
+- Oskar Sobczak (GUI & Recommendations)
+- Brody Kruger (CSV Parser & Data Extraction)
+- Eli Levin (Oscillation Detection & FFT Analysis)
+
 ### Three Key Features (Class Requirements)
 1. ✅ **GUI window** - Easy file selection and results
 2. ✅ **Exact PID values** - Not percentages, actual numbers

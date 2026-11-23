@@ -3,6 +3,10 @@ Oscillation Detection
 
 Detects sustained oscillations that indicate tuning issues.
 Uses both time-domain (variance) and frequency-domain (FFT) methods.
+
+Course: MCEN 1030
+Date: November 23, 2026
+Author: Eli Levin (Oscillation Detection & FFT Analysis)
 """
 
 import numpy as np

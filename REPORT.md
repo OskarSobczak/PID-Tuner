@@ -1,8 +1,12 @@
 # FPV PID Tuner - Project Report
 
-**Author:** Oskar Sobczak  
-**Course:** [Your Course Name]  
-**Date:** December 2, 2024  
+**Course:** MCEN 1030  
+**Date:** November 23, 2026  
+**Team:**
+- Oskar Sobczak (GUI & Recommendations)
+- Brody Kruger (CSV Parser & Data Extraction)
+- Eli Levin (Oscillation Detection & FFT Analysis)
+
 **Repository:** https://github.com/brkr9244-oss/PID_Tuning
 
 ---
@@ -35,14 +39,15 @@ The project analyzes FPV drone flight logs to detect oscillations using digital 
 
 ### File Map
 
-**Core analysis code:**
+**Core analysis code (Person 1 - Brody Kruger):**
 - `pid_tuner/core/parser.py` - Parses Betaflight Blackbox CSV files, extracts PID configuration
-- `pid_tuner/analysis/oscillation.py` - FFT-based oscillation detection (146 lines)
-- `pid_tuner/analysis/tracking.py` - RMS error calculation for setpoint tracking (87 lines)
 
-**User interface:**
+**Signal processing (Person 2 - Eli Levin):**
+- `pid_tuner/analysis/oscillation.py` - FFT-based oscillation detection (146 lines)
+
+**User interface and tracking (Person 3 - Oskar Sobczak):**
 - `pid_tuner_gui.py` - GUI application with file browser, results display, recommendations panel (267 lines)
-- `scripts/analyze_log.py` - Command-line version for batch processing (optional)
+- `pid_tuner/analysis/tracking.py` - RMS error calculation for setpoint tracking (87 lines)
 
 **Data:**
 - `data/0.6.bbl.csv` - Sample flight log (78,356 samples, 39.7 sec flight) showing I-term oscillation

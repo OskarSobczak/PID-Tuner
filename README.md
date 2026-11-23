@@ -126,6 +126,13 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 This tool was developed as an automated PID tuning system for FPV drones, analyzing flight logs to provide data-driven tuning recommendations.
 
+**Course:** MCEN 1030  
+**Date:** November 23, 2026  
+**Team:**
+- Oskar Sobczak (GUI & Recommendations)
+- Brody Kruger (CSV Parser & Data Extraction)
+- Eli Levin (Oscillation Detection & FFT Analysis)
+
 **Key Features:**
 1. GUI interface for easy use
 2. Exact PID values instead of percentages

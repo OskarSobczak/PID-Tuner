@@ -3,6 +3,10 @@ Tracking Performance Analysis
 
 Evaluates how well the drone follows commanded rates (setpoints).
 Uses standard error metrics: RMS error, mean absolute error, peak error.
+
+Course: MCEN 1030
+Date: November 23, 2026
+Author: Oskar Sobczak (Tracking Analysis & Recommendations)
 """
 
 import numpy as np
