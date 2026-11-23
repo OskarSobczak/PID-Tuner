@@ -1,7 +1,7 @@
 # FPV PID Tuner - Project Report
 
 **Author:** Oskar Sobczak  
-**Course:** [MCEN 1030]  
+**Course:** MCEN 1030  
 **Date:** December 2, 2026  
 **Repository:** https://github.com/brkr9244-oss/PID_Tuning
 
