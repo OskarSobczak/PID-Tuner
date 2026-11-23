@@ -1,72 +1,48 @@
 # FPV PID Tuner
 
-![Python Version](https://img.shields.io/badge/python-3.10+-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
-![Status](https://img.shields.io/badge/status-stable-brightgreen.svg)
-
 **Automated PID tuning analyzer for FPV drones using Betaflight Blackbox logs.**
 
-Stop guessing with PID tuning. This tool analyzes your Betaflight Blackbox flight logs using control systems theory and signal processing to detect oscillations, measure tracking performance, and recommend specific PID adjustments.
+Analyzes flight logs using FFT-based oscillation detection and provides exact PID value recommendations with Betaflight CLI commands.
 
 ---
 
-## 🎯 Features
-
-- ✅ **GUI Interface** - Easy file selection and visual results display
-- ✅ **Exact PID Values** - Specific numbers to input, not percentages
-- ✅ **Master Multiplier Detection** - Suggests simplified tuning when appropriate
-- ✅ **Oscillation Detection** - Time and frequency-domain analysis to detect wobbles
-- ✅ **Tracking Analysis** - RMS error and setpoint following metrics  
-- ✅ **Frequency Analysis** - FFT-based detection of I-term, P-term, and resonance issues
-- ✅ **Betaflight CLI Commands** - Copy-paste ready commands for your PIDs
-
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/fpv-pid-tuner.git
-cd fpv-pid-tuner
+git clone https://github.com/brkr9244-oss/PID_Tuning.git
+cd PID_Tuning
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-### Usage
-
-**GUI Mode (Recommended):**
+### Run the GUI
 
 ```bash
-# Launch the GUI
 python pid_tuner_gui.py
-
-# Then:
-# 1. Click Browse to select your Blackbox CSV file
-# 2. Click Analyze to run the analysis
-# 3. View exact PID recommendations with CLI commands
 ```
 
-**Command Line Mode:**
-
-```bash
-# Analyze your flight log
-python scripts/analyze_log.py your_flight.csv
-
-# Try the included example
-python scripts/analyze_log.py examples/0.6.bbl.csv
-```
-
-That's it! You'll get a detailed analysis with exact PID values to input.
+Then:
+1. Click **Browse** to select your Blackbox CSV file
+2. Click **Analyze** to run the analysis
+3. View exact PID recommendations with CLI commands
 
 ---
 
-## 📊 Example Output
+## Features
 
-**GUI Mode:**
+- **GUI Interface** - Easy file selection and visual results
+- **Exact PID Values** - Specific numbers to input, not percentages
+- **Master Multiplier Detection** - Suggests simplified tuning when appropriate
+- **FFT Oscillation Detection** - Identifies I-term, P-term, and resonance issues
+- **Betaflight CLI Commands** - Copy-paste ready commands
+
+---
+
+## Example Output
 
 ```
 RECOMMENDED PID CHANGES (EXACT VALUES):
@@ -79,53 +55,83 @@ RECOMMENDED PID CHANGES (EXACT VALUES):
 
    Betaflight CLI:
    set roll_i = 765
-
-2. PITCH - I gain
-   Current:     95.0
-   Recommended: 80.8
-   Change: -14.3
-
-   Betaflight CLI:
-   set pitch_i = 808
 ```
 
-**Master Multiplier Example:**
+---
+
+## Project Structure
 
 ```
-NOTE: All PIDs need reduction!
-Consider reducing MASTER MULTIPLIER instead:
-
-  Reduce by: 15%
-  If currently 100, set to 85
-
-  Betaflight CLI: set simplified_master_multiplier = 85
+PID_Tuning/
+├── pid_tuner_gui.py       # Main GUI application
+├── pid_tuner/             # Core analysis package
+│   ├── core/              # CSV parsing
+│   └── analysis/          # Tracking & oscillation detection
+├── tests/                 # Unit tests (4/4 passing)
+├── data/                  # Sample flight logs
+└── docs/                  # Technical documentation
 ```
 
-**Command Line Mode:**
+---
 
+## Technical Approach
+
+- **Time-domain variance analysis** - Detects sustained oscillations
+- **Frequency-domain FFT analysis** - Identifies oscillation frequencies
+- **Correlation-based confidence** - Distinguishes oscillation from aggressive flying
+- **Classification by frequency**:
+  - 0-20 Hz: I-term oscillation
+  - 20-100 Hz: P-term oscillation
+  - 100-300 Hz: Structural resonance
+
+---
+
+## Documentation
+
+- [START_HERE.md](START_HERE.md) - Quick start guide
+- [docs/TECHNICAL_SPECIFICATION.md](docs/TECHNICAL_SPECIFICATION.md) - Algorithm details
+- [docs/FEASIBILITY_ANALYSIS.md](docs/FEASIBILITY_ANALYSIS.md) - Project feasibility study
+
+---
+
+## Requirements
+
+- Python 3.10+
+- pandas >= 2.0.0
+- numpy >= 1.24.0
+- scipy >= 1.10.0
+
+See [requirements.txt](requirements.txt) for complete list.
+
+---
+
+## Testing
+
+```bash
+# Run all tests
+python -m pytest tests/ -v
+
+# Expected: 4 passed
 ```
-======================================================================
-CONFIGURATION
-======================================================================
-Firmware: Betaflight 2025.12
-PID Loop: 8000 Hz
-Current PID Values:
-  Roll:  P=26.0 I=9.0 D=16.0 FF=16.0
-  Pitch: P=28.0 I=10.0 D=16.0 FF=16.0
 
-======================================================================
-OSCILLATION DETECTION
-======================================================================
-ROLL Axis:
-  Oscillation Detected: True
-  Severity: Medium
-  Confidence: 0.60
-  
-  Dominant Frequencies:
-    3.3 Hz - I-term oscillation (too much I gain)
-```
+---
 
-See README_USAGE.md for complete user guide.
+## License
+
+MIT License - See [LICENSE](LICENSE) file for details.
+
+---
+
+## Class Project
+
+This tool was developed as an automated PID tuning system for FPV drones, analyzing flight logs to provide data-driven tuning recommendations.
+
+**Key Features:**
+1. GUI interface for easy use
+2. Exact PID values instead of percentages
+3. Master multiplier detection for simplified tuning
+
+**Repository:** https://github.com/brkr9244-oss/PID_Tuning
 
 ---
 
