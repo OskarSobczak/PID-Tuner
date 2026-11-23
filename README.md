@@ -1,5 +1,5 @@
 # FPV PID Tuner
-
+Author: ________
 **Automated PID tuning analyzer for FPV drones using Betaflight Blackbox logs.**
 
 Analyzes flight logs using FFT-based oscillation detection and provides exact PID value recommendations with Betaflight CLI commands.
