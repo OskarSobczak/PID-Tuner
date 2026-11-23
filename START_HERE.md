@@ -1,4 +1,5 @@
 # 🚀 START HERE - Quick Reference
+Author: ________
 
 ## What You Have
 
