@@ -1,6 +1,10 @@
 """
 Test the DataFrame boolean fix in GUI context
 This simulates exactly what the GUI does
+
+Course: MCEN 1030
+Date: November 23, 2026
+Team: Oskar Sobczak, Brody Kruger, Eli Levin
 """
 
 import sys

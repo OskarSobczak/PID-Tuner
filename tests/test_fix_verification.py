@@ -1,5 +1,9 @@
 """
 Test script to verify DataFrame ambiguity fix
+
+Course: MCEN 1030
+Date: November 23, 2026
+Team: Oskar Sobczak, Brody Kruger, Eli Levin
 """
 
 import sys
