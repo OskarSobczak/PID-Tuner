@@ -7,6 +7,26 @@
 
 ---
 
+## Prerequisites
+
+**You need Python installed first!**
+
+1. Download Python 3.10 or newer: https://www.python.org/downloads/
+2. During installation: **CHECK the box "Add Python to PATH"** (very important!)
+3. Restart your terminal/PowerShell after installing
+4. Verify it works:
+   ```bash
+   python --version
+   ```
+   Should show: `Python 3.10.x` or higher
+
+If `python` doesn't work, try `python3`:
+```bash
+python3 --version
+```
+
+---
+
 ## Download & Install
 
 ### Step 1: Download this project
@@ -22,10 +42,22 @@ git clone https://github.com/brkr9244-oss/PID_Tuning.git
 cd PID_Tuning
 ```
 
-### Step 2: Install Python dependencies
+### Step 2: Install dependencies
+
+Open terminal/PowerShell in the project folder and run:
 
 ```bash
 pip install -r requirements.txt
+```
+
+**If `pip` doesn't work, try:**
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Or:**
+```bash
+python3 -m pip install -r requirements.txt
 ```
 
 That's it! Installation complete.
@@ -36,6 +68,11 @@ That's it! Installation complete.
 
 ```bash
 python pid_tuner_gui.py
+```
+
+**If that doesn't work, try:**
+```bash
+python3 pid_tuner_gui.py
 ```
 
 Then:
@@ -56,27 +93,34 @@ The project includes a sample flight log in `data/0.6.bbl.csv`
 
 ---
 
-## Requirements
-
-- **Python 3.10 or higher** ([Download here](https://www.python.org/downloads/))
-- **Dependencies:** pandas, numpy, scipy, tkinter (auto-installed via requirements.txt)
-
----
-
 ## Troubleshooting
 
-**"python not found"**
-- Install Python from https://www.python.org/downloads/
-- Make sure to check "Add Python to PATH" during installation
+**"python is not recognized" or "pip is not recognized"**
 
-**"Module not found"**
+Your Python isn't installed or not in PATH. Fix:
+
+1. Reinstall Python from https://www.python.org/downloads/
+2. **CHECK the box "Add Python to PATH"** during installation
+3. Restart your terminal/PowerShell
+4. Verify: `python --version` should work
+
+If you already installed Python:
+- Close and reopen your terminal
+- Try `python3` instead of `python`
+- Try `python -m pip` instead of just `pip`
+
+**"Module not found" errors**
+
+Dependencies not installed. Run:
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 **GUI won't open**
-- Make sure you're in the project folder
-- Run: `python pid_tuner_gui.py`
+
+- Make sure you're in the project folder (where `pid_tuner_gui.py` is)
+- Check you typed the filename correctly: `python pid_tuner_gui.py`
+- Try: `python3 pid_tuner_gui.py`
 
 ---
 
