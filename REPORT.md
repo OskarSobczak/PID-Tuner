@@ -10,14 +10,14 @@
 
 ## Commentary
 
-This project analyzes drone flight logs to find wobbles (oscillations) and tells you how to fix them. Instead of guessing "maybe reduce I gain by 15%", it tells you exactly: "change I gain from 9.0 to 7.6" and gives you the command to type into your drone.
+This project analyzes drone flight logs to detect oscillations and provides specific PID tuning recommendations. Instead of vague suggestions like "reduce I gain by 15%", it calculates exact values: "change I gain from 9.0 to 7.6" and provides the Betaflight CLI command.
 
-The tool uses math (FFT - Fast Fourier Transform) to look at how the drone is shaking. Different shake speeds mean different problems:
-- Slow shakes (3-10 times per second) = too much I gain
-- Fast shakes (50-80 times per second) = too much P gain
-- Really fast shakes (200+ times per second) = mechanical problem
+The tool uses FFT (Fast Fourier Transform) to analyze gyro signals in the frequency domain. Different oscillation frequencies indicate different tuning problems:
+- 0-20 Hz oscillations indicate excessive I gain
+- 20-100 Hz oscillations indicate excessive P gain  
+- 100-300 Hz oscillations indicate mechanical resonance
 
-**Why this matters:** Manual PID tuning takes hours of trial and error. This tool analyzes a 40-second flight in 2 seconds and tells you exactly what to change.
+Manual PID tuning typically requires multiple test flights and iterative adjustments. This tool analyzes a 40-second flight log in approximately 2 seconds and provides actionable recommendations.
 
 ---
 
@@ -110,8 +110,8 @@ def detect_oscillation_frequency_domain(gyro, sample_rate, axis):
     return fft_freq, psd, peaks
 ```
 
-**What this does (8-year-old explanation):**
-Imagine you record someone shaking a rattle. FFT is like a magical sorting machine that tells you "it shakes 5 times per second." For the drone, it tells us "the drone wobbles 3.3 times per second" which means the I gain is too high.
+**What this does:**
+This transforms gyro data from the time domain (gyro value at each moment) to the frequency domain (how much energy at each frequency). FFT reveals which frequencies are dominant in the signal. For example, if the drone wobbles at 3.3 Hz, FFT will show a peak at 3.3 Hz in the power spectrum.
 
 **Why the Hann window matters:** Without it, FFT sees wobbles that aren't really there (like hearing echoes). The window smooths the edges so we only see real wobbles.
 
@@ -142,8 +142,8 @@ if high_variance_pct > 15 and correlation < 0.5:
     confidence = 0.8 * (1.0 - correlation)
 ```
 
-**What this does (8-year-old explanation):**
-Imagine you're watching someone on a skateboard. If they're wobbling because they're doing tricks (moving the board on purpose), that's not a problem. But if they're wobbling because the wheels are loose (wobbling even when holding still), that IS a problem. This code figures out which one it is.
+**What this does:**
+This calculates the correlation between gyro variance and pilot stick input. High correlation means the gyro is responding to pilot commands (normal flying). Low correlation means the gyro is oscillating independently of pilot input (a tuning problem). This distinction is critical - without it, aggressive flying would look like oscillation.
 
 **The correlation trick:** If gyro bouncing matches stick movement (high correlation), it's just flying. If gyro bounces independent of sticks (low correlation), it's a real wobble.
 
@@ -162,8 +162,8 @@ if self.data is None:  # RIGHT - checks if data exists
     self.config, self.data = parse_blackbox_csv(self.file_path)
 ```
 
-**What this does (8-year-old explanation):**
-Imagine asking "Is this box of toys empty?" If you have a DataFrame (a table of numbers), Python doesn't know how to answer - it has lots of numbers, so which ones should it check? Using `is None` is like asking "Does this box exist?" which is a yes/no question Python can answer.
+**What this does:**
+Python cannot evaluate a DataFrame as True or False because DataFrames contain many values. Using `not self.data` tries to convert the entire DataFrame to a boolean, which is ambiguous. Using `is None` explicitly checks if the variable is None without attempting boolean conversion.
 
 **Why this was critical:** Without this fix, clicking "Analyze" in the GUI would crash immediately. We spent hours finding this one-line fix.
 
@@ -189,8 +189,8 @@ if all_need_reduction and len(recommendations) > 1:
         rec_text += f"  set simplified_master_multiplier = {int(100 * (1 - avg_reduction))}\n"
 ```
 
-**What this does (8-year-old explanation):**
-Imagine a recipe says "reduce sugar by 15%, reduce flour by 15%, reduce butter by 15%." Instead of measuring three things, just make 85% of the recipe! Master multiplier does the same thing - one number changes everything at once.
+**What this does:**
+When all PID recommendations are reductions greater than 10%, it's simpler to adjust the master multiplier once instead of changing multiple individual values. For example, if roll I, pitch I, and yaw I all need 15% reduction, setting master multiplier to 85 accomplishes the same thing with one command.
 
 **Why pilots love this:** Changing three PIDs individually is tedious. One master multiplier command is way faster.
 
