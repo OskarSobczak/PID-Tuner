@@ -11,22 +11,6 @@ Automated PID tuning tool for FPV drones using Betaflight Blackbox logs.
 
 ---
 
-## Quick Start
-
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the GUI
-python pid_tuner_gui.py
-```
-
-1. Click **Browse** and select your Blackbox CSV file
-2. Click **Analyze**
-3. View exact PID recommendations with Betaflight CLI commands
-
----
-
 ## Features
 
 - **GUI Interface** - File browser and visual results
@@ -56,13 +40,6 @@ RECOMMENDED PID CHANGES:
 1. **Parser** - Extracts PID values and telemetry from CSV
 2. **FFT Analysis** - Detects oscillation frequencies (3-10 Hz = I-term issue)
 3. **Recommendations** - Provides exact values and CLI commands
-
----
-
-## Requirements
-
-- Python 3.10+
-- pandas, numpy, scipy, tkinter
 
 ---
 
