@@ -1,7 +1,7 @@
 # FPV PID Tuner - Project Report
 
 **Course:** MCEN 1030  
-**Date:** November 23, 2026  
+**Date:** December 2nd, 2026  
 **Team:** Oskar Sobczak, Brody Kruger, Eli Levin
 
 **Repository:** https://github.com/brkr9244-oss/PID_Tuning
@@ -228,19 +228,19 @@ When all PID recommendations are reductions greater than 10%, it's simpler to ad
 ### Changes we made based on feedback:
 
 **User said:** "Can you make a window pop up instead of typing commands?"  
-**What we did:** Built GUI with tkinter (file browser, results display)  
+**What AI did:** Built GUI with tkinter (file browser, results display)  
 **Why:** Makes it usable for non-programmers
 
 **User said:** "Can it tell me the exact number instead of saying 'reduce by 15%'?"  
-**What we did:** Changed from percentages to exact values + CLI commands  
+**What AI did:** Changed from percentages to exact values + CLI commands  
 **Why:** Eliminates math errors, easier to use
 
 **User said:** "Does it check the master multiplier?"  
-**What we did:** Added detection for when all PIDs need reduction  
+**What AI did:** Added detection for when all PIDs need reduction  
 **Why:** Provides simpler tuning path
 
-**Bug we found:** DataFrame boolean ambiguity error (crashed on analyze)  
-**What we did:** Changed `if not self.data` to `if self.data is None`  
+**Bug AI found:** DataFrame boolean ambiguity error (crashed on analyze)  
+**What AI did:** Changed `if not self.data` to `if self.data is None`  
 **Why:** Pandas DataFrames can't be evaluated as True/False
 
 ---
